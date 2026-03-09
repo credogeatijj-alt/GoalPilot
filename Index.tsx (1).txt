@@ -1,0 +1,197 @@
+import { useState, type CSSProperties } from "react";
+import { Bot, CalendarClock, CheckCircle2, Compass, Rocket, Sparkles, Target, TimerReset } from "lucide-react";
+import { Link } from "react-router-dom";
+import RevealOnScroll from "@/components/RevealOnScroll";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+const motivationCards = [
+  {
+    icon: Compass,
+    title: "Clear Direction",
+    text: "Know exactly what to do every day.",
+  },
+  {
+    icon: CalendarClock,
+    title: "Smart Planning",
+    text: "AI builds optimized schedules based on your time.",
+  },
+  {
+    icon: Rocket,
+    title: "Faster Results",
+    text: "Reach your goals quicker with structured planning.",
+  },
+];
+
+const steps = [
+  { icon: Target, text: "Tell the AI your goal" },
+  { icon: TimerReset, text: "Share your available time" },
+  { icon: Bot, text: "AI builds your personalized schedule" },
+  { icon: CheckCircle2, text: "Follow the plan and track progress" },
+];
+
+const plans = [
+  {
+    name: "FREE PLAN",
+    price: "Free Forever",
+    feature: "Basic AI schedule generator",
+  },
+  {
+    name: "SILVER PLAN",
+    price: "₹29 / month",
+    feature: "AI research-based scheduling",
+  },
+  {
+    name: "GOLD PLAN",
+    price: "₹49 / month",
+    feature: "AI research + resources + guidance",
+    highlighted: true,
+  },
+];
+
+const Index = () => {
+  const [spotlight, setSpotlight] = useState({ x: 50, y: 35 });
+
+  return (
+    <main className="relative overflow-hidden">
+      <section
+        className="relative isolate min-h-[92vh]"
+        onMouseMove={(event) => {
+          const rect = event.currentTarget.getBoundingClientRect();
+          setSpotlight({
+            x: ((event.clientX - rect.left) / rect.width) * 100,
+            y: ((event.clientY - rect.top) / rect.height) * 100,
+          });
+        }}
+      >
+        <div className="hero-spotlight pointer-events-none absolute inset-0" style={{ "--spot-x": `${spotlight.x}%`, "--spot-y": `${spotlight.y}%` } as CSSProperties} />
+        <div className="ai-lines pointer-events-none absolute inset-0 opacity-70" />
+        <div className="orbits pointer-events-none absolute inset-0 animate-shimmer" />
+
+        <div className="section-shell flex min-h-[92vh] flex-col items-center justify-center text-center">
+          <RevealOnScroll className="max-w-4xl">
+            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-4 py-2 text-sm text-muted-foreground">
+              <Sparkles className="h-4 w-4 text-primary" />
+              AI Operating System for Ambitious People
+            </p>
+            <h1 className="text-balance text-4xl font-bold leading-tight md:text-6xl">
+              Turn Your Goals Into Daily Action With <span className="text-gradient-brand">AI</span>
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
+              Our AI analyzes your goals, free time, and deadlines to create the perfect schedule that helps you achieve success faster.
+            </p>
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+              <Button asChild variant="hero" size="lg"><Link to="/signup">Get Started</Link></Button>
+              <Button asChild variant="glass" size="lg"><Link to="/login">Login</Link></Button>
+            </div>
+          </RevealOnScroll>
+        </div>
+      </section>
+
+      <section className="section-shell" id="motivation">
+        <RevealOnScroll className="mx-auto max-w-3xl text-center">
+          <h2 className="text-3xl font-bold md:text-5xl">Stop Dreaming. Start Achieving.</h2>
+          <p className="mt-5 text-lg text-muted-foreground">
+            Success is not about motivation alone. It is about having the right system. GoalPilot AI creates the perfect system for your goals.
+          </p>
+        </RevealOnScroll>
+
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {motivationCards.map((card, idx) => {
+            const Icon = card.icon;
+            return (
+              <RevealOnScroll key={card.title} delay={idx * 120}>
+                <Card className="glass-card group h-full transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-glow">
+                  <CardHeader>
+                    <div className="mb-4 inline-flex w-fit rounded-full border border-border/70 bg-secondary/70 p-3 transition-transform duration-300 group-hover:scale-110">
+                      <Icon className="h-5 w-5 text-primary" />
+                    </div>
+                    <CardTitle className="text-2xl">{card.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground">{card.text}</p>
+                  </CardContent>
+                </Card>
+              </RevealOnScroll>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="section-shell" id="how-it-works">
+        <RevealOnScroll className="text-center">
+          <h2 className="text-3xl font-bold md:text-5xl">How GoalPilot Works</h2>
+        </RevealOnScroll>
+
+        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step, idx) => {
+            const Icon = step.icon;
+            return (
+              <RevealOnScroll key={step.text} delay={idx * 120}>
+                <article className="glass-card rounded-lg p-6">
+                  <div className="mb-4 flex items-center justify-between">
+                    <span className="text-sm font-semibold text-muted-foreground">Step {idx + 1}</span>
+                    <Icon className="h-5 w-5 text-primary" />
+                  </div>
+                  <p className="text-lg font-semibold">{step.text}</p>
+                </article>
+              </RevealOnScroll>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="section-shell" id="pricing">
+        <RevealOnScroll className="text-center">
+          <h2 className="text-3xl font-bold md:text-5xl">Simple Pricing</h2>
+        </RevealOnScroll>
+
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {plans.map((plan, idx) => (
+            <RevealOnScroll key={plan.name} delay={idx * 120}>
+              <Card className={`glass-card h-full ${plan.highlighted ? "pricing-highlight" : ""}`}>
+                <CardHeader>
+                  <p className="text-sm font-semibold text-muted-foreground">{plan.name}</p>
+                  <CardTitle className="mt-3 text-3xl">{plan.price}</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-8">
+                  <p className="text-muted-foreground">{plan.feature}</p>
+                  <Button asChild variant={plan.highlighted ? "hero" : "glass"} className="w-full">
+                    <Link to="/subscription">Select Plan</Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            </RevealOnScroll>
+          ))}
+        </div>
+      </section>
+
+      <section className="section-shell pt-8">
+        <RevealOnScroll className="glass-card mx-auto max-w-4xl rounded-2xl p-8 text-center md:p-14">
+          <h2 className="text-3xl font-bold md:text-5xl">Start Achieving Your Goals Today</h2>
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
+            Let AI design the perfect plan for your success.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <Button asChild variant="hero" size="lg"><Link to="/signup">Create Free Account</Link></Button>
+            <Button asChild variant="glass" size="lg"><Link to="/subscription">View Plans</Link></Button>
+          </div>
+        </RevealOnScroll>
+      </section>
+
+      <footer className="border-t border-border/80 py-8">
+        <div className="container flex flex-col items-center justify-between gap-4 px-4 text-sm text-muted-foreground md:flex-row">
+          <div className="flex items-center gap-5">
+            <a className="transition-colors hover:text-foreground" href="#">About</a>
+            <a className="transition-colors hover:text-foreground" href="#pricing">Pricing</a>
+            <a className="transition-colors hover:text-foreground" href="#">Contact</a>
+            <a className="transition-colors hover:text-foreground" href="#">Privacy Policy</a>
+          </div>
+          <p>© GoalPilot AI 2026</p>
+        </div>
+      </footer>
+    </main>
+  );
+};
+
+export default Index;
